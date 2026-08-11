@@ -1,21 +1,22 @@
+import Image from "next/image";
+import { SiteLogo } from "@/components/site-logo";
 import { TripPlanner } from "@/components/trip-planner";
 
 const serviceCards = [
   {
     title: "Airport Pickup & Drop",
     description: "For early flights, late arrivals, and planned airport travel without cancellation stress.",
+    image: "/images/airport-pickup-drop.png",
   },
   {
-    title: "Local City Rides",
-    description: "For point-to-point travel across Bangalore with a cleaner, more reliable booking experience.",
-  },
-  {
-    title: "Family Travel",
-    description: "For family outings, elder travel, temple visits, and comfortable rides with peace of mind.",
+    title: "Local City Rides & Family Travel",
+    description: "For city errands, office rides, elder travel, temple visits, and comfortable family movement.",
+    image: "/images/family-travel.png",
   },
   {
     title: "Outstation & Multi-day Trips",
     description: "For longer journeys where you want one car, one driver, and dependable support throughout the trip.",
+    image: "/images/outstation-trips.png",
   },
 ];
 
@@ -31,19 +32,16 @@ export default function Home() {
     <main className="pb-20">
       <section className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-6 pt-8 md:px-10 lg:px-12">
         <header className="flex flex-col gap-4 rounded-[2rem] border border-white/50 bg-white/75 px-6 py-5 shadow-[0_20px_50px_rgba(15,23,42,0.07)] backdrop-blur md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-sky-700">Bhuvaneswari Tours and Travels</p>
-            <p className="mt-2 text-sm text-slate-600">Private car + driver service for Bangalore and Tamil Nadu</p>
-          </div>
+          <SiteLogo />
           <a
             href="#trip-planner"
-            className="inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+            className="inline-flex items-center justify-center rounded-full bg-[linear-gradient(135deg,#0ea5e9_0%,#14b8a6_100%)] px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_24px_rgba(14,165,233,0.22)] transition hover:brightness-105"
           >
             Plan Your Trip
           </a>
         </header>
 
-        <section className="grid flex-1 items-center gap-10 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:py-16">
+        <section className="grid flex-1 items-center gap-10 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-800">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
@@ -95,19 +93,33 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="rounded-[2.25rem] border border-white/60 bg-[linear-gradient(160deg,#0f766e_0%,#0ea5e9_55%,#e0f2fe_100%)] p-6 text-white shadow-[0_30px_60px_rgba(14,165,233,0.22)]">
-            <div className="rounded-[1.85rem] bg-slate-950/18 p-6 backdrop-blur">
-              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-sky-100">High-intent lead flow</p>
-              <div className="mt-6 space-y-4 text-base leading-7 text-sky-50">
-                <div className="rounded-2xl bg-white/10 px-4 py-3">1. Visitor selects trip type and travel details</div>
-                <div className="rounded-2xl bg-white/10 px-4 py-3">2. Website prepares a structured WhatsApp message</div>
-                <div className="rounded-2xl bg-white/10 px-4 py-3">3. Team receives clearer, more qualified enquiries</div>
+          <div className="rounded-[2.25rem] border border-white/60 bg-[linear-gradient(160deg,#0f766e_0%,#0ea5e9_55%,#e0f2fe_100%)] p-4 text-white shadow-[0_30px_60px_rgba(14,165,233,0.22)] md:p-6">
+            <div className="grid gap-4 md:grid-cols-[1.2fr_0.8fr]">
+              <div className="overflow-hidden rounded-[1.8rem] border border-white/25 bg-white/10 shadow-xl backdrop-blur">
+                <Image
+                  src="/images/private-driver.png"
+                  alt="Professional driver and private car"
+                  width={960}
+                  height={960}
+                  className="h-full w-full object-cover"
+                  priority
+                />
               </div>
-              <div className="mt-8 rounded-[1.75rem] bg-white p-5 text-slate-900 shadow-xl">
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700">Best fit for this business</p>
-                <p className="mt-3 text-sm leading-7 text-slate-600">
-                  Airport transfers, family trips, outstation rides, and planned city travel — where trust matters more than a cheap random click.
-                </p>
+              <div className="flex flex-col gap-4">
+                <div className="rounded-[1.65rem] bg-slate-950/18 p-5 backdrop-blur">
+                  <p className="text-sm font-semibold uppercase tracking-[0.28em] text-sky-100">High-intent lead flow</p>
+                  <div className="mt-4 space-y-3 text-sm leading-7 text-sky-50">
+                    <div className="rounded-2xl bg-white/10 px-4 py-3">1. Visitor selects trip type and travel details</div>
+                    <div className="rounded-2xl bg-white/10 px-4 py-3">2. Website prepares a structured WhatsApp message</div>
+                    <div className="rounded-2xl bg-white/10 px-4 py-3">3. Team receives clearer, more qualified enquiries</div>
+                  </div>
+                </div>
+                <div className="rounded-[1.65rem] bg-white p-5 text-slate-900 shadow-xl">
+                  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700">Best fit for this business</p>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">
+                    Airport transfers, family trips, outstation rides, and planned city travel — where trust matters more than a cheap random click.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -123,12 +135,16 @@ export default function Home() {
               The copy and layout are tuned to make the visitor identify their actual trip need, then move into a stronger WhatsApp conversion path.
             </p>
           </div>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-5 lg:grid-cols-3">
             {serviceCards.map((card) => (
-              <article key={card.title} className="rounded-[1.75rem] border border-white/60 bg-white/90 p-6 shadow-[0_18px_40px_rgba(15,23,42,0.06)]">
-                <div className="h-11 w-11 rounded-2xl bg-[linear-gradient(160deg,#0ea5e9_0%,#14b8a6_100%)]" />
-                <h3 className="mt-5 text-xl font-semibold text-slate-950">{card.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600">{card.description}</p>
+              <article key={card.title} className="overflow-hidden rounded-[1.75rem] border border-white/60 bg-white/90 shadow-[0_18px_40px_rgba(15,23,42,0.06)]">
+                <div className="relative h-60 w-full">
+                  <Image src={card.image} alt={card.title} fill className="object-cover" />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold text-slate-950">{card.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">{card.description}</p>
+                </div>
               </article>
             ))}
           </div>
