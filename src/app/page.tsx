@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MobileNavigation } from "@/components/mobile-navigation";
 import { SiteLogo } from "@/components/site-logo";
 import { TripPlanner } from "@/components/trip-planner";
 
@@ -121,6 +122,10 @@ export default function Home() {
           <a className="button button-small button-dark" href="#trip-planner">
             Check your trip <ArrowIcon />
           </a>
+          <MobileNavigation
+            whatsappUrl={whatsappUrl}
+            whatsappEnabled={Boolean(whatsappNumber)}
+          />
         </div>
       </header>
 
@@ -376,15 +381,19 @@ export default function Home() {
         </div>
       </footer>
 
-      <div className="mobile-cta" aria-label="WhatsApp enquiry">
+      {whatsappNumber ? (
         <a
+          className="whatsapp-float"
           href={whatsappUrl}
-          target={whatsappNumber ? "_blank" : undefined}
-          rel={whatsappNumber ? "noreferrer" : undefined}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chat with Bhuvaneswari Tours and Travels on WhatsApp"
+          title="Chat on WhatsApp"
         >
-          <WhatsAppIcon /> Enquire on WhatsApp
+          <WhatsAppIcon />
+          <span>WhatsApp</span>
         </a>
-      </div>
+      ) : null}
     </main>
   );
 }

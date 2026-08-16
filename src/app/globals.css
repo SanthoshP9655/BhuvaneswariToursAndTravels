@@ -184,7 +184,7 @@ img {
 
 .button svg,
 .service-row > a svg,
-.mobile-cta svg {
+.whatsapp-float svg {
   width: 19px;
   height: 19px;
   fill: none;
@@ -1279,13 +1279,172 @@ img {
   font-size: 11px;
 }
 
-.mobile-cta {
+.mobile-navigation {
+  position: relative;
   display: none;
+}
+
+.menu-toggle {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-content: center;
+  gap: 5px;
+  border: 1px solid rgba(11, 39, 51, 0.16);
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 8px 20px rgba(11, 39, 51, 0.09);
+}
+
+.menu-toggle > span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 99px;
+  background: currentColor;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.menu-toggle[data-open="true"] > span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[data-open="true"] > span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[data-open="true"] > span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: min(320px, calc(100vw - 40px));
+  overflow: hidden;
+  border: 1px solid rgba(11, 39, 51, 0.14);
+  border-radius: 12px;
+  padding: 9px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 24px 55px rgba(2, 28, 37, 0.24);
+  animation: menu-arrive 180ms ease-out both;
+}
+
+.mobile-menu::before {
+  display: block;
+  height: 4px;
+  margin: -9px -9px 8px;
+  background: var(--yellow);
+  content: "";
+}
+
+.mobile-menu > p {
+  margin: 0;
+  padding: 9px 12px 7px;
+  color: var(--road-blue);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.mobile-menu > a {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid var(--line);
+  padding-inline: 12px;
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.mobile-menu > a > span {
+  color: var(--road-blue);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.mobile-menu > .mobile-menu-whatsapp {
+  min-height: 52px;
+  margin-top: 7px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  color: var(--white);
+}
+
+.mobile-menu > .mobile-menu-whatsapp > span {
+  color: var(--white);
+  font-size: 16px;
+}
+
+@keyframes menu-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.whatsapp-float {
+  position: fixed;
+  z-index: 55;
+  right: clamp(18px, 2.5vw, 34px);
+  bottom: clamp(18px, 2.5vw, 34px);
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--white);
+  box-shadow: 0 14px 32px rgba(6, 57, 42, 0.3);
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px);
+  background: #0d6649;
+  box-shadow: 0 18px 38px rgba(6, 57, 42, 0.36);
+}
+
+.whatsapp-float svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.7;
+}
+
+.whatsapp-float > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (max-width: 1020px) {
   .desktop-nav {
     display: none;
+  }
+
+  .header-inner > .button {
+    margin-left: auto;
+  }
+
+  .mobile-navigation {
+    display: block;
   }
 
   .hero-grid {
@@ -1527,10 +1686,6 @@ img {
 }
 
 @media (max-width: 520px) {
-  body {
-    padding-bottom: calc(72px + env(safe-area-inset-bottom));
-  }
-
   .shell {
     width: min(100% - 24px, 1240px);
   }
@@ -1637,30 +1792,11 @@ img {
     margin-left: 40px;
   }
 
-  .mobile-cta {
-    position: fixed;
-    z-index: 80;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: block;
-    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
-    border-top: 1px solid rgba(11, 39, 51, 0.14);
-    background: rgba(246, 249, 246, 0.96);
-    backdrop-filter: blur(14px);
-  }
-
-  .mobile-cta a {
-    display: flex;
-    min-height: 52px;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border-radius: 8px;
-    background: var(--green);
-    color: var(--white);
-    font-size: 13px;
-    font-weight: 850;
+  .whatsapp-float {
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    width: 56px;
+    height: 56px;
   }
 
   .hero-actions .button,
