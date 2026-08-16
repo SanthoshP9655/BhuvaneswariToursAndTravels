@@ -2,14 +2,20 @@ import Image from "next/image";
 
 export function SiteLogo() {
   return (
-    <div className="flex items-center gap-3">
-      <div className="overflow-hidden rounded-2xl border border-white/50 bg-white/80 shadow-sm">
-        <Image src="/logo-btt.svg" alt="Bhuvaneswari Tours and Travels logo" width={52} height={52} priority />
-      </div>
-      <div>
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-sky-700">Bhuvaneswari</p>
-        <p className="mt-1 text-sm text-slate-600">Tours and Travels</p>
-      </div>
-    </div>
+    <span className="site-logo">
+      <span className="logo-image-wrap" aria-hidden="true">
+        <Image
+          src="/images/bhuvaneswari-logo.jpeg"
+          alt=""
+          width={54}
+          height={54}
+          priority
+        />
+      </span>
+      <span className="logo-type">
+        <strong>Bhuvaneswari</strong>
+        <small>Tours &amp; Travels</small>
+      </span>
+    </span>
   );
 }

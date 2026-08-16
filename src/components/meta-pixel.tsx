@@ -2,7 +2,8 @@
 
 import Script from "next/script";
 
-const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+const defaultPixelId = "998038906524193";
+const pixelId = (process.env.NEXT_PUBLIC_META_PIXEL_ID || defaultPixelId).replace(/\D/g, "");
 
 declare global {
   interface Window {
@@ -45,10 +46,10 @@ export function MetaPixel() {
   );
 }
 
-export function trackMetaEvent(eventName: string, payload?: Record<string, unknown>) {
+export function trackMetaStandardEvent(eventName: string, payload?: Record<string, unknown>) {
   if (typeof window === "undefined" || typeof window.fbq !== "function") {
     return;
   }
 
-  window.fbq("trackCustom", eventName, payload ?? {});
+  window.fbq("track", eventName, payload ?? {});
 }

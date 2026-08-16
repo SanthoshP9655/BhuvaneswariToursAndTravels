@@ -2,294 +2,387 @@ import Image from "next/image";
 import { SiteLogo } from "@/components/site-logo";
 import { TripPlanner } from "@/components/trip-planner";
 
-const serviceCards = [
+const services = [
   {
-    title: "Airport Pickup & Drop",
+    code: "KIA",
+    title: "Airport pickup & drop",
     description:
-      "On-time airport travel for departures, arrivals, family pickups, and important business rides.",
-    image: "/images/airport-pickup-drop.png",
+      "Pre-book your ride to or from Kempegowda International Airport, including early departures and late arrivals.",
+    detail: "Hosur · Attibele · Electronic City · Bangalore",
   },
   {
-    title: "Local City & Family Rides",
+    code: "LOC",
+    title: "Local car with driver",
     description:
-      "Smooth travel across Bangalore for office rides, family outings, elder travel, temple visits, and daily movement.",
-    image: "/images/family-travel.png",
+      "For appointments, office visits, family functions, hospital trips, shopping, or a full day with several stops.",
+    detail: "Point-to-point · Hourly · Full day",
   },
   {
-    title: "Outstation & Multi-day Travel",
+    code: "OUT",
+    title: "Outstation travel",
     description:
-      "Reliable car + driver support for one-way rides, return trips, pilgrimages, and extended travel across Tamil Nadu.",
-    image: "/images/outstation-trips.png",
-  },
-];
-
-const trustPills = [
-  "24/7 booking support",
-  "Bangalore airport + city rides",
-  "Tamil Nadu outstation travel",
-  "Structured WhatsApp booking",
-];
-
-const reasons = [
-  {
-    title: "Less accidental traffic",
-    description:
-      "Visitors choose their trip first, so weaker clicks get filtered before they reach WhatsApp.",
-  },
-  {
-    title: "Faster quote process",
-    description:
-      "Your team receives pickup, drop, time, passenger count, and trip type in the very first message.",
-  },
-  {
-    title: "Better Meta learning",
-    description:
-      "Meta Pixel can optimize around real trip-intent actions, not just random taps on an ad.",
+      "Plan a one-way, return, pilgrimage, or multi-day trip with the same car and driver across the journey.",
+    detail: "Tamil Nadu · Karnataka · Beyond",
   },
 ];
 
-const processSteps = [
-  "Select the trip type that matches the customer’s need.",
-  "Add pickup, drop, date, time, and passengers.",
-  "Open WhatsApp with a ready-made structured enquiry.",
+const routeGroups = [
+  {
+    label: "Pickup belt",
+    places: ["Hosur", "Attibele", "Chandapura", "Electronic City", "Bangalore"],
+  },
+  {
+    label: "Popular enquiries",
+    places: ["KIA Airport", "Chennai", "Salem", "Coimbatore", "Tirupati", "Mysuru"],
+  },
 ];
 
 const faqs = [
   {
-    question: "What kind of trips can I book?",
+    question: "Can you pick me up from Hosur or Bangalore?",
     answer:
-      "Airport rides, local city travel, family transport, outstation journeys, and multi-day car + driver bookings.",
+      "Yes. Share your exact pickup and drop points in the quote form. We handle enquiries from Hosur, the NH 44 corridor, and Bangalore for airport, local, and outstation trips.",
   },
   {
-    question: "Is this service available only in Bangalore?",
+    question: "Can I book a very early airport drop or late pickup?",
     answer:
-      "The service covers Bangalore for local and airport rides, and also supports outstation travel across Tamil Nadu.",
+      "Yes. Add the flight timing and luggage details in your notes. Advance booking gives the team time to confirm the pickup plan and suitable vehicle.",
   },
   {
-    question: "How will I get a response?",
+    question: "How is the fare decided?",
     answer:
-      "Once you submit your trip details, WhatsApp opens with a ready enquiry message so the team can reply faster with availability and pricing.",
+      "It depends on the route, trip type, vehicle, timing, and number of days. We share the fare details—and clarify items such as tolls or parking—before you confirm.",
+  },
+  {
+    question: "Can I travel with children, elders, or extra luggage?",
+    answer:
+      "Of course. Mention the number of travellers, luggage, and any comfort needs so we can check a vehicle that suits the group.",
+  },
+  {
+    question: "Do you take one-way and multi-day bookings?",
+    answer:
+      "Yes. Choose Outstation in the quote form and tell us whether you need a one-way ride, return journey, planned stops, or a car and driver for several days.",
   },
 ];
 
-export default function Home() {
+function ArrowIcon() {
   return (
-    <main className="pb-28 lg:pb-16">
-      <div className="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6 lg:px-8 lg:pt-8">
-        <header className="sticky top-4 z-40 rounded-[1.75rem] border border-white/60 bg-white/82 px-4 py-4 shadow-[0_18px_40px_rgba(15,23,42,0.08)] backdrop-blur sm:px-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M4 10h11M10.5 4.5 16 10l-5.5 5.5" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="m4 10.5 3.5 3.5L16 5.5" />
+    </svg>
+  );
+}
+
+function PlaneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m21 16-8-4V5.5a2 2 0 0 0-4 0V12l-6 4v2l6-2v3l-2 1.5V22l4-1 4 1v-1.5L13 19v-3l8 2v-2Z" />
+    </svg>
+  );
+}
+
+function WhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.2-4.3a8.5 8.5 0 1 1 15.8-4.4Z" />
+      <path d="M8.2 7.7c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 1.9c.1.3.1.5-.1.7l-.7.8c-.2.2-.1.4 0 .6.8 1.4 1.9 2.5 3.4 3.2.3.1.5.1.7-.1l.9-1.1c.2-.2.4-.3.7-.2l1.9.9c.3.1.4.3.4.5 0 .3-.2 1.5-1.1 2.1-.6.4-1.4.7-2.3.4-1.1-.3-2.5-.8-4.2-2.3-1.4-1.3-2.4-2.8-2.7-3.9-.3-.9 0-1.9.6-2.5Z" />
+    </svg>
+  );
+}
+
+export default function Home() {
+  const whatsappNumber = (process.env.WHATSAPP_NUMBER || "").replace(/\D/g, "");
+  const whatsappUrl = whatsappNumber
+    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+        "Hi Bhuvaneswari Tours & Travels, I would like to check fare and availability for a trip.",
+      )}`
+    : "#trip-planner";
+
+  return (
+    <main>
+      <header className="site-header">
+        <div className="shell header-inner">
+          <a href="#top" className="brand-link" aria-label="Bhuvaneswari Tours and Travels home">
             <SiteLogo />
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <nav className="hidden items-center gap-5 text-sm font-medium text-slate-600 md:flex">
-                <a href="#services" className="transition hover:text-slate-950">
-                  Services
-                </a>
-                <a href="#why-us" className="transition hover:text-slate-950">
-                  Why Us
-                </a>
-                <a href="#trip-planner" className="transition hover:text-slate-950">
-                  Book Now
-                </a>
-              </nav>
-              <a
-                href="#trip-planner"
-                className="inline-flex items-center justify-center rounded-full bg-[linear-gradient(135deg,#0ea5e9_0%,#14b8a6_100%)] px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_24px_rgba(14,165,233,0.22)] transition hover:brightness-105"
-              >
-                Plan Your Trip
-              </a>
-            </div>
-          </div>
-        </header>
+          </a>
+          <nav className="desktop-nav" aria-label="Primary navigation">
+            <a href="#services">Trips</a>
+            <a href="#coverage">Coverage</a>
+            <a href="#faq">Questions</a>
+          </nav>
+          <a className="button button-small button-dark" href="#trip-planner">
+            Check your trip <ArrowIcon />
+          </a>
+        </div>
+      </header>
 
-        <section className="grid items-center gap-8 py-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-12">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-800">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              Trusted travel support for airport, city, family, and outstation rides
-            </div>
-
-            <h1 className="mt-5 max-w-4xl text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-              A cleaner, faster way to book car + driver service on WhatsApp.
-            </h1>
-
-            <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
-              Bhuvaneswari Tours and Travels helps customers move from ad click to real enquiry with less confusion,
-              better trip details, and a more professional booking flow.
+      <section className="hero" id="top">
+        <div className="shell hero-grid">
+          <div className="hero-copy">
+            <p className="route-eyebrow">
+              <span className="route-shield">NH 44</span>
+              Car + driver service
             </p>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              {trustPills.map((pill) => (
-                <div
-                  key={pill}
-                  className="rounded-full border border-sky-100 bg-white/90 px-4 py-2 text-sm font-medium text-sky-900 shadow-sm"
-                >
-                  {pill}
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#trip-planner"
-                className="inline-flex items-center justify-center rounded-full bg-slate-950 px-6 py-4 text-base font-semibold text-white transition hover:bg-slate-800"
-              >
-                Check Availability on WhatsApp
+            <h1>
+              Bangalore <span aria-hidden="true">↔</span> Hosur rides,
+              <em> planned before you leave.</em>
+            </h1>
+            <p className="hero-summary">
+              Airport runs, local bookings, and outstation trips with your route, timing, vehicle, and fare discussed on WhatsApp before you confirm.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-yellow" href="#trip-planner">
+                Check fare &amp; availability <ArrowIcon />
               </a>
-              <a
-                href="#services"
-                className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-4 text-base font-semibold text-slate-900 transition hover:border-slate-400 hover:bg-slate-50"
-              >
-                Explore Services
+              <a className="text-link" href="#services">
+                See trip options <span aria-hidden="true">↓</span>
               </a>
             </div>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              <div className="rounded-[1.5rem] border border-white/70 bg-white/90 p-4 shadow-[0_16px_36px_rgba(15,23,42,0.05)]">
-                <div className="text-2xl font-semibold text-slate-950">24/7</div>
-                <div className="mt-1 text-sm leading-6 text-slate-600">Trip support for important bookings</div>
-              </div>
-              <div className="rounded-[1.5rem] border border-white/70 bg-white/90 p-4 shadow-[0_16px_36px_rgba(15,23,42,0.05)]">
-                <div className="text-2xl font-semibold text-slate-950">2 Regions</div>
-                <div className="mt-1 text-sm leading-6 text-slate-600">Bangalore city rides + Tamil Nadu outstation routes</div>
-              </div>
-              <div className="rounded-[1.5rem] border border-white/70 bg-white/90 p-4 shadow-[0_16px_36px_rgba(15,23,42,0.05)]">
-                <div className="text-2xl font-semibold text-slate-950">1 Message</div>
-                <div className="mt-1 text-sm leading-6 text-slate-600">Structured WhatsApp enquiry from the first click</div>
-              </div>
-            </div>
+            <ul className="hero-assurances" aria-label="Booking benefits">
+              <li><CheckIcon /> No payment to enquire</li>
+              <li><CheckIcon /> Details stay on WhatsApp</li>
+              <li><CheckIcon /> Confirm only after the quote</li>
+            </ul>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-[1.1fr_0.9fr]">
-            <div className="overflow-hidden rounded-[2rem] border border-white/60 bg-white/20 shadow-[0_30px_60px_rgba(14,165,233,0.20)]">
+          <div className="route-card" aria-label="Bangalore to Hosur service corridor">
+            <div className="route-card-topline">
+              <span>Service corridor</span>
+              <span className="status"><i /> Taking enquiries</span>
+            </div>
+            <div className="route-map">
+              <div className="map-line" aria-hidden="true">
+                <span className="map-line-progress" />
+              </div>
+              <div className="map-stop map-stop-airport">
+                <span className="map-dot map-dot-featured"><PlaneIcon /></span>
+                <div>
+                  <small>Airport</small>
+                  <strong>KIA / Devanahalli</strong>
+                </div>
+              </div>
+              <div className="map-stop">
+                <span className="map-dot" />
+                <div>
+                  <small>City</small>
+                  <strong>Bangalore</strong>
+                </div>
+              </div>
+              <div className="map-stop">
+                <span className="map-dot" />
+                <div>
+                  <small>South Bangalore</small>
+                  <strong>Electronic City</strong>
+                </div>
+              </div>
+              <div className="map-stop">
+                <span className="map-dot" />
+                <div>
+                  <small>Border town</small>
+                  <strong>Hosur</strong>
+                </div>
+              </div>
+            </div>
+            <div className="route-photo">
               <Image
                 src="/images/private-driver.png"
-                alt="Private car with driver service"
-                width={1200}
-                height={1200}
+                alt="A pre-booked car and driver ready for a passenger"
+                fill
                 priority
-                className="h-full w-full object-cover"
+                sizes="(max-width: 900px) 92vw, 42vw"
+                className="route-photo-image"
               />
-            </div>
-            <div className="flex flex-col gap-4">
-              <div className="rounded-[1.75rem] bg-[linear-gradient(160deg,#0f766e_0%,#0ea5e9_58%,#d9f4ff_100%)] p-5 text-white shadow-[0_24px_50px_rgba(14,165,233,0.22)]">
-                <p className="text-sm font-semibold uppercase tracking-[0.25em] text-sky-100">What this website fixes</p>
-                <ul className="mt-4 space-y-3 text-sm leading-7 text-sky-50">
-                  <li>• Stops random ad taps from going straight into a dead-end chat.</li>
-                  <li>• Makes the visitor commit by choosing a trip and filling details.</li>
-                  <li>• Helps the business receive more useful, higher-intent enquiries.</li>
-                </ul>
-              </div>
-              <div className="rounded-[1.75rem] border border-white/70 bg-white/92 p-5 shadow-[0_18px_40px_rgba(15,23,42,0.06)]">
-                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-emerald-700">Best for this client</p>
-                <p className="mt-3 text-sm leading-7 text-slate-600">
-                  Ideal for airport rides, planned local bookings, family transport, outstation trips, and multi-day travel where trust matters more than a casual tap.
-                </p>
+              <div className="photo-caption">
+                <span>Next step</span>
+                <strong>Share route → receive quote → confirm ride</strong>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section id="services" className="py-6 lg:py-10">
-          <div className="mb-8 max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-sky-700">Services</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-              Travel options designed around real customer intent
-            </h2>
-            <p className="mt-3 text-base leading-7 text-slate-600">
-              The page is built to make people identify the ride they actually want before they move to WhatsApp.
+      <div className="service-ticker" aria-label="Available trip types">
+        <div className="ticker-track">
+          <span>Airport transfer</span><i />
+          <span>Local booking</span><i />
+          <span>Outstation ride</span><i />
+          <span>Family travel</span><i />
+          <span>Multi-day trip</span>
+        </div>
+      </div>
+
+      <section className="section section-scenarios">
+        <div className="shell">
+          <div className="section-heading split-heading">
+            <div>
+              <p className="kicker">For trips that need a little planning</p>
+              <h2>Not every ride fits a last-minute app booking.</h2>
+            </div>
+            <p>
+              When the timing, luggage, passengers, or route matters, it helps to speak with the same travel team before the car reaches your door.
             </p>
           </div>
+          <div className="scenario-grid">
+            <article className="scenario scenario-yellow">
+              <span className="scenario-time">03:30</span>
+              <p className="scenario-label">Early airport drop</p>
+              <h3>A flight time you cannot leave to chance.</h3>
+              <p>Share the reporting time, pickup, terminal, travellers, and luggage in advance.</p>
+            </article>
+            <article className="scenario scenario-blue">
+              <span className="scenario-symbol" aria-hidden="true">4 + bags</span>
+              <p className="scenario-label">Family travel</p>
+              <h3>Enough room should be part of the plan.</h3>
+              <p>Tell us about children, elders, luggage, and stops before choosing the vehicle.</p>
+            </article>
+            <article className="scenario scenario-light">
+              <span className="scenario-symbol" aria-hidden="true">A → B → C</span>
+              <p className="scenario-label">Outstation journey</p>
+              <h3>One route. More than one stop.</h3>
+              <p>Plan a one-way, return, pilgrimage, or multi-day journey without rebuilding the trip each day.</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-          <div className="grid gap-5 lg:grid-cols-3">
-            {serviceCards.map((card) => (
-              <article
-                key={card.title}
-                className="overflow-hidden rounded-[1.75rem] border border-white/60 bg-white/92 shadow-[0_18px_40px_rgba(15,23,42,0.06)]"
-              >
-                <div className="relative h-56 w-full overflow-hidden bg-slate-100 sm:h-64">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={card.image} alt={card.title} className="h-full w-full object-cover" />
+      <section className="section services-section" id="services">
+        <div className="shell services-layout">
+          <div className="services-intro">
+            <p className="kicker kicker-on-dark">Choose your trip</p>
+            <h2>One local team for the road ahead.</h2>
+            <p>
+              Start with the trip type. We will use your route and passenger details to check the right option.
+            </p>
+            <div className="services-photo">
+              <Image
+                src="/images/airport-pickup-drop.png"
+                alt="Driver helping a passenger with luggage at the airport"
+                fill
+                sizes="(max-width: 900px) 92vw, 38vw"
+                className="services-photo-image"
+              />
+              <span>Airport to doorstep</span>
+            </div>
+          </div>
+          <div className="services-list">
+            {services.map((service) => (
+              <article className="service-row" key={service.code}>
+                <span className="service-code">{service.code}</span>
+                <div>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                  <span className="service-detail">{service.detail}</span>
                 </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold text-slate-950">{card.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-600">{card.description}</p>
-                </div>
+                <a href="#trip-planner" aria-label={`Check availability for ${service.title}`}>
+                  <ArrowIcon />
+                </a>
               </article>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section id="why-us" className="py-6 lg:py-10">
-          <div className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
-            <div className="rounded-[2rem] border border-white/65 bg-white/92 p-6 shadow-[0_20px_44px_rgba(15,23,42,0.06)] sm:p-8">
-              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-sky-700">Why this website works</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-                The website becomes a filter, not just a pretty middle step.
-              </h2>
-              <p className="mt-4 text-base leading-8 text-slate-600">
-                Your current direct-to-WhatsApp ad flow allows too many accidental or weak clicks. This redesigned page gives the business a cleaner system to capture intent before the customer enters chat.
-              </p>
-              <div className="mt-6 space-y-4">
-                {processSteps.map((step, index) => (
-                  <div key={step} className="flex gap-4 rounded-[1.25rem] bg-slate-50 p-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-950 text-sm font-semibold text-white">
-                      {index + 1}
-                    </div>
-                    <p className="text-sm leading-7 text-slate-700">{step}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid gap-5 sm:grid-cols-3 lg:grid-cols-1">
-              {reasons.map((item) => (
-                <article
-                  key={item.title}
-                  className="rounded-[1.75rem] border border-white/65 bg-[linear-gradient(180deg,rgba(255,255,255,0.97)_0%,rgba(240,249,255,0.95)_100%)] p-6 shadow-[0_18px_40px_rgba(15,23,42,0.06)]"
-                >
-                  <div className="h-11 w-11 rounded-2xl bg-[linear-gradient(145deg,#0ea5e9_0%,#14b8a6_100%)]" />
-                  <h3 className="mt-5 text-xl font-semibold text-slate-950">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-600">{item.description}</p>
-                </article>
-              ))}
-            </div>
+      <section className="section coverage-section" id="coverage">
+        <div className="shell coverage-grid">
+          <div className="coverage-copy">
+            <p className="kicker">Your side of the city line</p>
+            <h2>Built for the Bangalore–Hosur travel belt.</h2>
+            <p>
+              From a home pickup in Hosur to a flight at KIA, or a family trip starting in Bangalore, send the full route once and let us check it.
+            </p>
+            <a className="button button-dark" href="#trip-planner">
+              Ask about my route <ArrowIcon />
+            </a>
           </div>
-        </section>
-
-        <TripPlanner />
-
-        <section className="py-8 lg:py-10">
-          <div className="rounded-[2rem] bg-slate-950 px-6 py-8 text-white shadow-[0_26px_60px_rgba(15,23,42,0.22)] sm:px-8 lg:px-10">
-            <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.25em] text-sky-300">FAQ</p>
-                <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-                  Helpful answers before the customer even opens WhatsApp
-                </h2>
-                <p className="mt-4 max-w-xl text-base leading-8 text-slate-300">
-                  A production-ready client page should answer the main trust and booking questions quickly, especially on mobile.
-                </p>
-              </div>
-
-              <div className="space-y-4">
-                {faqs.map((faq) => (
-                  <article key={faq.question} className="rounded-[1.5rem] border border-white/10 bg-white/6 p-5">
-                    <h3 className="text-lg font-semibold text-white">{faq.question}</h3>
-                    <p className="mt-2 text-sm leading-7 text-slate-300">{faq.answer}</p>
-                  </article>
-                ))}
-              </div>
+          <div className="coverage-board">
+            <div className="coverage-board-header">
+              <span>Route board</span>
+              <span>KA ⇄ TN</span>
             </div>
+            {routeGroups.map((group) => (
+              <div className="route-group" key={group.label}>
+                <p>{group.label}</p>
+                <div>
+                  {group.places.map((place) => <span key={place}>{place}</span>)}
+                </div>
+              </div>
+            ))}
+            <p className="board-note">Your destination is not listed? Send it anyway.</p>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 p-3 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur lg:hidden">
+      <section className="planner-wrap">
+        <div className="shell">
+          <TripPlanner whatsappNumber={whatsappNumber} />
+        </div>
+      </section>
+
+      <section className="section faq-section" id="faq">
+        <div className="shell faq-grid">
+          <div className="faq-intro">
+            <p className="kicker">Before you send</p>
+            <h2>Good questions make for smoother trips.</h2>
+            <p>Still unsure? Put the detail in your trip note. A real conversation can handle the rest.</p>
+          </div>
+          <div className="faq-list">
+            {faqs.map((faq, index) => (
+              <details key={faq.question}>
+                <summary>
+                  <span className="faq-number">0{index + 1}</span>
+                  <span>{faq.question}</span>
+                  <i aria-hidden="true">+</i>
+                </summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="final-cta">
+        <div className="shell final-cta-inner">
+          <div>
+            <p className="kicker kicker-on-dark">Have a date in mind?</p>
+            <h2>Let’s put the trip on the road.</h2>
+          </div>
+          <a className="button button-yellow" href="#trip-planner">
+            Check fare &amp; availability <ArrowIcon />
+          </a>
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <div className="shell footer-grid">
+          <div>
+            <SiteLogo />
+            <p>Private car and driver enquiries for Bangalore, Hosur, airport, local, and outstation travel.</p>
+          </div>
+          <div className="footer-links">
+            <a href="#services">Trip options</a>
+            <a href="#coverage">Coverage</a>
+            <a href="#faq">Questions</a>
+            <a href="#trip-planner">Get a quote</a>
+          </div>
+          <p className="copyright">© {new Date().getFullYear()} Bhuvaneswari Tours &amp; Travels</p>
+        </div>
+      </footer>
+
+      <div className="mobile-cta" aria-label="WhatsApp enquiry">
         <a
-          href="#trip-planner"
-          className="flex items-center justify-center rounded-full bg-[linear-gradient(135deg,#0ea5e9_0%,#14b8a6_100%)] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_12px_24px_rgba(14,165,233,0.22)]"
+          href={whatsappUrl}
+          target={whatsappNumber ? "_blank" : undefined}
+          rel={whatsappNumber ? "noreferrer" : undefined}
         >
-          Plan Trip on WhatsApp
+          <WhatsAppIcon /> Enquire on WhatsApp
         </a>
       </div>
     </main>

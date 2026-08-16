@@ -1,39 +1,64 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo_Black, Noto_Sans } from "next/font/google";
 import "./globals.css";
 import { MetaPixel } from "@/components/meta-pixel";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const displayFont = Archivo_Black({
+  weight: "400",
   subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const bodyFont = Noto_Sans({
   subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Bhuvaneswari Tours and Travels | Car + Driver for Bangalore & Tamil Nadu",
+  title: {
+    default: "Bhuvaneswari Tours & Travels | Bangalore & Hosur Car with Driver",
+    template: "%s | Bhuvaneswari Tours & Travels",
+  },
   description:
-    "Book reliable airport rides, local city travel, family trips, outstation journeys, and multi-day car + driver service in Bangalore and across Tamil Nadu.",
+    "Check car and driver availability for Bangalore, Hosur, KIA airport transfers, local bookings, family travel, and outstation trips on WhatsApp.",
   keywords: [
-    "Bangalore car with driver",
-    "airport pickup Bangalore",
-    "outstation cab Bangalore",
-    "family travel Bangalore",
-    "Tamil Nadu cab service",
+    "Hosur cab service",
+    "Bangalore to Hosur cab",
+    "Hosur to Bangalore airport taxi",
+    "Bangalore airport pickup",
+    "car with driver Bangalore",
+    "outstation cab Hosur",
   ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Bhuvaneswari Tours and Travels",
+    title: "Bangalore ↔ Hosur rides, planned before you leave",
     description:
-      "One service for every journey — airport, local, family, outstation, and multi-day travel.",
+      "Airport, local, and outstation car + driver enquiries with fare and availability checked on WhatsApp.",
     url: siteUrl,
-    siteName: "Bhuvaneswari Tours and Travels",
+    siteName: "Bhuvaneswari Tours & Travels",
+    locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/images/private-driver.png",
+        width: 1254,
+        height: 1254,
+        alt: "Bhuvaneswari Tours and Travels car with driver service",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bangalore ↔ Hosur car + driver service",
+    description: "Check trip fare and availability on WhatsApp.",
+    images: ["/images/private-driver.png"],
   },
   robots: {
     index: true,
@@ -41,13 +66,16 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#073746",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
-    >
-      <body className="min-h-full bg-[radial-gradient(circle_at_top,#d7f2ef_0%,#f5fbff_32%,#f8fafc_100%)] text-slate-950">
+    <html lang="en-IN" className={`${displayFont.variable} ${bodyFont.variable}`}>
+      <body>
         <MetaPixel />
         {children}
       </body>

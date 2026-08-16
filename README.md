@@ -1,13 +1,13 @@
-# Bhuvaneswari Tours and Travels
+# Bhuvaneswari Tours & Travels
 
-A conversion-focused landing page for a private car + driver service in Bangalore and Tamil Nadu.
+A mobile-first landing page for Bangalore–Hosur car and driver enquiries from Meta ads.
 
 ## Features
-- High-intent landing page copy for cab / chauffeur / outstation leads
-- Trip selector form before WhatsApp to reduce accidental clicks
-- WhatsApp message generation based on trip details
-- Meta Pixel support via `NEXT_PUBLIC_META_PIXEL_ID`
-- Clean CTA flow for airport, local, family, outstation, and multi-day trips
+- Bangalore, Hosur, KIA airport, local, and outstation positioning
+- Six-part trip qualification flow before WhatsApp
+- Pre-filled WhatsApp enquiry with route, timing, passengers, and notes
+- Standard Meta Pixel `Lead` event on completed enquiries
+- Responsive NH 44-inspired visual system using the official business logo
 
 ## Setup
 ```bash
@@ -17,8 +17,8 @@ npm run dev
 ```
 
 ## Environment variables
-- `NEXT_PUBLIC_WHATSAPP_NUMBER`: WhatsApp number in international format without `+`
-- `NEXT_PUBLIC_META_PIXEL_ID`: optional Meta Pixel ID
+- `WHATSAPP_NUMBER`: WhatsApp number in international format without `+`
+- `NEXT_PUBLIC_META_PIXEL_ID`: Meta Pixel ID (defaults to the supplied `998038906524193`)
 - `NEXT_PUBLIC_SITE_URL`: canonical site URL for metadata
 
 ## Deploy
